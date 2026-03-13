@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>¿Me Amas?</title>
+    <style>
+
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-image:url(cute.png);
+            background-size: cover;
+            background-position: center;
+            
+            font-family: cursive;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: palevioletred;
+        }
+
+        .img {
+            width: 250px;
+            margin-bottom: 20px;
+        }
+
+     button {
+          font-size: 50px;
+          padding: 20px 35px;
+          cursor: pointer;
+          color: palevioletred;
+          background-color: white;
+          border-color: palevioletred;
+        }
+
+        #noBtn {
+            transition: transform 0.5s;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <img src="cat.png" class="img">
+        <h1>¿Me amas?</h1>
+
+        <div>
+            <button id="siBtn">Sí</button>
+            <button id="noBtn">No</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        let noBtn = document.getElementById("noBtn");
+        let size = 1;
+
+        noBtn.onclick = function() {
+         size = size - 0.2; 
+         noBtn.style.transform = "scale(" + size + ")";
+
+         if (size < 0.2) {
+             alert("Pero mi amor, yo te amo musho :C");
+            }
+        }
+
+        let siBtn = document.getElementById("siBtn");
+            siBtn.onclick = function() {
+            location.href = "graxia.html";
+        }
+
+        document.body.addEventListener("click", () => {
+            const musica = document.getElementById("musica");
+            musica.muted = false;
+            musica.play();
+        });
+    </script>
+
+</body>
+</html>
